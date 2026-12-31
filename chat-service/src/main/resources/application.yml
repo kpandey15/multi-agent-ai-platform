@@ -1,5 +1,22 @@
 server:
   port: 8081
+
 spring:
   application:
     name: chat-service
+  threads:
+    virtual:
+      enabled: true   # each streaming reply holds a thread while it waits on the model
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/agents}
+  data:
+    mongodb:
+      auto-index-creation: true
+
+app:
+  # At least 32 characters, and identical in the gateway, which checks the tokens.
+  jwt-secret: ${JWT_SECRET}
+  token-ttl: 12h
+  agent-service-url: ${AGENT_SERVICE_URL:http://localhost:8082}
+  # How many earlier messages the agent sees.
+  history-size: 20

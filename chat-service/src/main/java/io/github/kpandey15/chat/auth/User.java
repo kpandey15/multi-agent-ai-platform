@@ -1,0 +1,15 @@
+package io.github.kpandey15.chat.auth;
+
+import java.time.Instant;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document("users")
+public record User(
+        @Id String id,
+        String name,
+        @Indexed(unique = true) String email,
+        String passwordHash,
+        Instant createdAt) {
+}
