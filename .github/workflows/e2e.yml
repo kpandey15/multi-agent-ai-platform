@@ -1,0 +1,18 @@
+# Starts the whole stack with a tiny real model and holds a conversation. Run it once all features are merged.
+name: End-to-end
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OLLAMA_MODEL: qwen2.5:0.5b
+    steps:
+      - uses: actions/checkout@v5
+      - run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: docker compose up -d --build
+      - run: ./scripts/smoke-test.sh http://localhost:3000
+      - if: failure()
+        run: docker compose logs --tail 200
